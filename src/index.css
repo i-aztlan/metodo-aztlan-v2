@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  PALETA: Powder Blue + Warm White + Slate Navy — consultorio terapéutico
+  --------------------------------------------------
+  #BDD0DD (Powder Blue)  -> Fondos "color" / secciones destacadas.
+  #FAF8F3 (Warm White)   -> Fondos claros / cards.
+  #4A6B85 (Slate Blue)   -> Botones / acentos.
+  #1F3344 (Deep Slate)   -> Texto principal.
+*/
+
+:root {
+  /* Powder blue como fondo "color" */
+  --background: 203 30% 80%;
+  /* Texto sobre powder blue: deep slate navy */
+  --foreground: 208 37% 19%;
+
+  /* Primario (slate blue) */
+  --primary: 208 30% 40%;
+  --primary-foreground: 35 25% 97%;
+
+  /* Secundario (warm off-white) */
+  --secondary: 35 25% 97%;
+  --secondary-foreground: 208 37% 19%;
+
+  /* Tarjetas (white puro) */
+  --card: 0 0% 100%;
+  --card-foreground: 208 37% 19%;
+
+  /* Bordes y otros */
+  --border: 210 20% 88%;
+  --ring: 208 30% 40%;
+  --muted-foreground: 210 15% 45%;
+  --radius: 0.75rem;
+
+  /* Acento (slate blue medio) */
+  --accent: 208 35% 50%;
+  --accent-foreground: 35 25% 97%;
+  --navbar-background: 35 25% 97%;
+
+  --destructive: 0 55% 50%;
+  --destructive-foreground: 35 25% 97%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Red Hat Display', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-main {
+  font-family: 'Red Hat Display', sans-serif;
+}
+
+.font-display {
+  font-family: 'Red Hat Display', sans-serif;
+  font-weight: 700;
+}
+
+/* --- UTILIDADES PERSONALIZADAS --- */
+
+.gradient-text-burgundy {
+  background: -webkit-linear-gradient(to right, #5589AB, #2A4F73);
+  background: linear-gradient(to right, #5589AB, #2A4F73);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+
+  animation: pulse-text-glow 3s infinite;
+}
+
+.icon-gradient-burgundy {
+  stroke: url(#icon-gradient-fire);
+  fill: none;
+}
+
+/* --- ESTILOS PARA FORMULARIO PERSONALIZADO --- */
+.input-field {
+  @apply w-full bg-secondary text-foreground border border-border rounded-lg p-3 transition-all duration-300;
+  @apply focus:ring-2 focus:ring-primary focus:border-transparent;
+}
+
+.input-field::placeholder {
+  @apply text-muted-foreground/60;
+}
+
+.form-field-container.error .input-field {
+  @apply border-primary ring-2 ring-primary/50;
+}
+
+@keyframes pulse-text-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px #5589AB80;
+  }
+  50% {
+    text-shadow: 0 0 12px #2A4F734D;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px 0px hsl(var(--primary) / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 25px 5px hsl(var(--primary) / 0.3);
+  }
+}
+
+@keyframes pulse-glow-accent {
+  0%, 100% {
+    box-shadow: 0 0 15px 0px hsl(var(--accent) / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 25px 5px hsl(var(--accent) / 0.4);
+  }
+}
+
+.pulse-glow-burgundy {
+  animation: pulse-glow 2.5s infinite;
+}
